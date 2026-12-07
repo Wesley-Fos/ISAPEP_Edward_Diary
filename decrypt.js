@@ -27,16 +27,26 @@ function main() {
       return;
     }
 
-    rl.question("Enter text to decrypt: ", (encryptedText) => {
-      try {
-        const encrypted = Buffer.from(encryptedText.trim(), "base64");
-        console.log("Decrypted text:");
-        console.log(xorText(encrypted, normalizedPassword).toString("utf8"));
-      } catch {
-        console.log("Invalid encrypted text.");
-      }
-      rl.close();
-    });
+    const promptForText = () => {
+      rl.question("Enter text to decrypt (or 'exit' to quit): ", (encryptedText) => {
+        const trimmedText = encryptedText.trim();
+        if (trimmedText.toLowerCase() === "exit") {
+          rl.close();
+          return;
+        }
+
+        try {
+          const encrypted = Buffer.from(trimmedText, "base64");
+          console.log("Decrypted text:");
+          console.log(xorText(encrypted, normalizedPassword).toString("utf8"));
+        } catch {
+          console.log("Invalid encrypted text.");
+        }
+        promptForText();
+      });
+    };
+
+    promptForText();
   });
 }
 

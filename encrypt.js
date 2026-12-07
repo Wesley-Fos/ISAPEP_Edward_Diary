@@ -9,6 +9,10 @@ function xorText(text, password) {
   return Buffer.from(data.map((byte, index) => byte ^ key[index % key.length]));
 }
 
+function encryptText(text, password) {
+  return xorText(text, password.toLowerCase()).toString("base64");
+}
+
 function main() {
   const rl = readline.createInterface({
     input: process.stdin,
@@ -36,4 +40,8 @@ function main() {
   });
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { encryptText };
